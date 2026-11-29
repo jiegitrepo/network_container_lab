@@ -1,0 +1,24 @@
+# Containerlab deployment output: generated inventories, TLS material, SSH
+# keys, topology metadata, container state, and vendor runtime files.
+**/clab-*/
+**/.tls/
+
+# Local credentials and private-key material.
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local Ansible and Python runtime files.
+.ansible/
+*.retry
+__pycache__/
+*.py[cod]
+
+# Editor and operating-system metadata.
+.DS_Store
+Thumbs.db

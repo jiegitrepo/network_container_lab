@@ -1,10 +1,15 @@
-RUN ansible container -
+# RUN ansible container 
+# This ansible server dockerize will be helpful for automated node configuration push everytime you run a lab template
+
 sudo docker run -d --name ansible -v $(pwd)/ansible/config_ansible/network-lab:/ansible willhallonline/ansible sh /ansible/start.sh
 
-Docker Host - RUN below to make sure backend networking will work properly
+# Docker Host - RUN below to make sure backend networking ipv4 will work properly
+# Without this configuration, you may encounter docker container node issue during initialization such as node update thru .sh file build for each node
+
 sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 
-clear host in ansible server 
+# This command clear host in ansible server each time you re-construct a lab 
+
 sed -i '1,$d' ~/.ssh/known_hosts
